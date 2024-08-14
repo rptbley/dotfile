@@ -1,0 +1,45 @@
+yabai -m signal --add event=dock_did_restart action="sudo yabai --load-sa"
+sudo yabai --load-sa
+
+yabai -m config \
+          layout                  bsp \
+          window_placement        second_child \
+          auto_balance            true \
+          top_padding             5 \
+          bottom_padding          5 \
+          left_padding            5 \
+          right_padding           5 \
+          window_gap              5 \
+          mouse_follows_focus     on \
+          mouse_modifier          alt \
+          mouse_action1           resize \
+          mouse_action2           swap \
+          window_opacity          on
+
+
+# app list
+CHAT_APP="(카카오톡|NateOn|Mattermost)"
+WORK_APP="(Arc|kitty|IntelliJ IDEA)"
+USE_APP="(Arc|kitty|IntelliJ IDEA|카카오톡|NateOn|Mattermost)"
+OPACITY_APP="(kitty|IntelliJ IDEA)"
+
+# space label
+yabai -m space 1 --label chat
+yabai -m space 2 --label log
+yabai -m space 3 --label web
+yabai -m space 4 --label work
+
+# chat space
+yabai -m space 1 --label chat
+yabai -m rule --add app="^${CHAT_APP}$" space="chat"
+yabai -m rule --add title="^팀룸 | 글로벌사업부$" space="chat"
+
+# exclude apps that I don't use frequently
+yabai -m rule --add app!="^${USE_APP}$" manage=off
+
+# add opacity to what I use for coding
+yabai -m signal --add event=window_focused app="^${OPACITY_APP}$" action="yabai -m config active_window_opacity 0.85"
+yabai -m signal --add event=window_focused app="^${OPACITY_APP}$" action="yabai -m config normal_window_opacity 1"
+
+yabai -m signal --add event=window_focused app!="^${OPACITY_APP}$" action="yabai -m config active_window_opacity 1.0"
+yabai -m signal --add event=window_focused app!="^${OPACITY_APP}$" action="yabai -m config normal_window_opacity 1.0"

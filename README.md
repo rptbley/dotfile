@@ -1,8 +1,56 @@
-## run command after disable SIP
+My MacOS Terminal Settings
+==========================
+
+What I use
+----------
+- **[homebrew](https://brew.sh/)** for package manager.
+- **[kitty](https://sw.kovidgoyal.net/kitty/)** for terminal emulator.
+- **[neovim](https://neovim.io/)** for editing text, config etc.
+- **[karabiner](https://karabiner-elements.pqrs.org/)** for keyboard custom keymapping.
+- **[aerospace](https://github.com/nikitabobko/AeroSpace)** for window tiling manager.
+- **[0xProto Nerd Font Mono](https://github.com/0xType/0xProto)** for font.
+
+How to apply this config
+-------------------------------
+### Install homebrew using macos terminal.
+
 ```bash
-echo "$(whoami) ALL=(root) NOPASSWD: sha256:$(shasum -a 256 $(which yabai) | cut -d " " -f 1) $(which yabai) --load-sa" | sudo tee /private/etc/sudoers.d/yabai
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-# changed Window managing tool
-yabai + skhd to aerospace<br>
-Because it is more easy to use, newly published and don't have to disable SIP.
+### Using homebrew, install others in order.
+1. Install font first.
+```bash
+brew install --cask font-0xproto-nerd-font
+```
+
+2. Install kitty.
+```bash
+brew install --cask kitty
+```
+
+3. Clone this project in .config folder.
+```bash
+git clone git@github.com:rptbley/dotfile.git ~/.config/
+```
+or
+```bash
+cd ~/.config
+git clone git@github.com:rptbley/dotfile.git .
+```
+
+4. Press **cmd + ctrl + ,** for reload kitty preferences.
+5. Install neovim and deno for peek plugin.
+```bash
+brew install neovim deno
+```
+
+6. Install karabiner
+```bash
+brew install --cask karabiner-elements
+```
+
+7. Install aerospace
+```bash
+brew install --cask nikitabobko/tap/aerospace
+```

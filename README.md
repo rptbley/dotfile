@@ -8,7 +8,9 @@ What I use
 - **[neovim](https://neovim.io/)** for editing text, config etc.
 - **[karabiner](https://karabiner-elements.pqrs.org/)** for keyboard custom keymapping.
 - **[aerospace](https://github.com/nikitabobko/AeroSpace)** for window tiling manager.
+- **[sketchybar](https://github.com/FelixKratz/SketchyBar)** for customizing macOS status bar.
 - **[0xProto Nerd Font Mono](https://github.com/0xType/0xProto)** for font.
+- **[sketchybar-app-font](https://github.com/kvndrsslr/sketchybar-app-font)** for sketchybar icon font.
 
 How to apply this config
 -------------------------------
@@ -53,4 +55,15 @@ brew install --cask karabiner-elements
 7. Install aerospace
 ```bash
 brew install --cask nikitabobko/tap/aerospace
+```
+
+8. Install sketchybar
+```bash
+brew tap FelixKratz/formulae
+brew install sketchybar
+```
+
+9. Install sketchybar-app-font
+```bash
+curl -L https://github.com/kvndrsslr/sketchybar-app-font/releases/download/v1.0.16/sketchybar-app-font.ttf -o $HOME/Library/Fonts/sketchybar-app-font.ttf
 ```

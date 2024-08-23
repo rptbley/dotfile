@@ -44,7 +44,7 @@ default_background=(
 sketchybar --default "${default_ui[@]}" "${default_icon[@]}" "${default_label[@]}" "${default_background[@]}"
 
 ##### Adding Left Items #####
-source "$ITEM_DIR/aerospace.sh"
+source "$ITEM_DIR/spaces.sh"
 source "$ITEM_DIR/front_app.sh"
 
 ##### Adding Right Items #####

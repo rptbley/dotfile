@@ -1,7 +1,8 @@
 #!/bin/sh
 
 front_app=(
-  icon.drawing=off
+  icon.font="sketchybar-app-font:Regular:17.0"
+  icon.drawing=on
   label.padding_left=10
 )
 

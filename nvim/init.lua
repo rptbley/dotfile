@@ -11,7 +11,7 @@ augroup end
 ]])
 
 vim.cmd("set termguicolors")
-vim.cmd.colorscheme("catppuccin")
+vim.cmd.colorscheme("darcula-dark")
 
 local uv = vim.loop
 vim.api.nvim_create_autocmd("VimEnter", {

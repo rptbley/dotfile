@@ -33,7 +33,6 @@ OPACITY_APP="(kitty|IntelliJ IDEA)"
 chat_space_number=$(yabai -m query --windows | jq -r '.[] | select(.app == "Mattermost") | .space')
 yabai -m space "$chat_space_number" --label chat
 yabai -m rule --add app="^${CHAT_APP}$" space="chat"
-yabai -m rule --add title="^팀룸 | 글로벌사업부$" space="chat"
 
 # exclude apps that I don't use frequently
 yabai -m rule --add app!="^${USE_APP}$" manage=off

@@ -1,6 +1,7 @@
 local option = vim.opt
 
 vim.wo.number = true
+option.relativenumber = true
 option.title = true
 option.autoindent = true
 option.smartindent = true

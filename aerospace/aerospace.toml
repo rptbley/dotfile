@@ -12,7 +12,7 @@ after-login-command = []
 after-startup-command = []
 
 # Notify Sketchybar about workspace change
-exec-on-workspace-change = ['/bin/bash', '-c', 'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE' ]
+exec-on-workspace-change = []
 
 # Start AeroSpace at login
 start-at-login = true
@@ -57,7 +57,6 @@ inner.horizontal = 20
 inner.vertical =   20
 outer.left =       20
 outer.bottom =     20
-# outer.top =        [{monitor."Built-in Retina Display" = 10}, 40]
 outer.top =        20
 outer.right =      20
 
@@ -160,24 +159,10 @@ alt-shift-l = ['join-with right', 'mode main']
 [workspace-to-monitor-force-assignment]
 1 = 'LG FULL HD'
 2 = 'V28UE'
-3 = 'Built-in Retina Display'
+3 = 'V28UE'
 4 = 'Built-in Retina Display'
 
 # add some filtering on windows
 [[on-window-detected]]
-if.app-id = 'com.skcommunications.NateOn'
-run = ['move-node-to-workspace 4']
-
-
-[[on-window-detected]]
-if.app-id = 'com.kakao.KakaoTalkMac'
-run = ['layout floating']
-
-
-[[on-window-detected]]
 if.app-id = 'com.apple.finder'
-run = ['layout floating']
-
-[[on-window-detected]]
-if.app-id = 'company.thebrowser.Browser'
 run = ['layout floating']

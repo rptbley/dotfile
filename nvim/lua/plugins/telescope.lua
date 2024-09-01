@@ -1,7 +1,11 @@
+local fzf = {
+  'nvim-telescope/telescope-fzf-native.nvim',
+  build = 'make'
+}
+
 local M = {
   "nvim-telescope/telescope.nvim",
-  build = 'make',
-  dependencies = { "nvim-lua/plenary.nvim", 'nvim-telescope/telescope-fzf-native.nvim' },
+  dependencies = { "nvim-lua/plenary.nvim" },
   config = function()
     local telescope = require("telescope")
     local actions = require("telescope.actions")
@@ -36,4 +40,4 @@ local M = {
   end,
 }
 
-return { M }
+return { fzf, M }

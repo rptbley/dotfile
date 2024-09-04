@@ -1,12 +1,21 @@
-local icon = {
-	"echasnovski/mini.icons",
-	version = false,
-	event = "VeryLazy",
-	config = function()
-		local mini_icons = require("mini.icons")
-		mini_icons.setup()
-		mini_icons.mock_nvim_web_devicons()
-	end,
+local mini = {
+	{
+		"echasnovski/mini.icons",
+		version = "*",
+		event = "VeryLazy",
+		config = function()
+			local mini_icons = require("mini.icons")
+			mini_icons.setup()
+			mini_icons.mock_nvim_web_devicons()
+		end,
+	},
+	{
+		"echasnovski/mini.animate",
+		version = "*",
+		config = function()
+			require("mini.animate").setup()
+		end,
+	},
 }
 
 local notify = {
@@ -85,41 +94,6 @@ local dressing = {
 	end,
 }
 
-local incline = {
-	"b0o/incline.nvim",
-	config = function()
-		local helpers = require("incline.helpers")
-		local mini_icons = require("mini.icons")
-
-		require("incline").setup({
-			window = {
-				padding = 0,
-				margin = {
-					horizontal = 0,
-				},
-			},
-			render = function(props)
-				local filename = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(props.buf), ":t")
-				if filename == "" then
-					filename = "[No Name]"
-				end
-
-				icon = mini_icons.get("file", filename)
-				local icon_color = "#9da9a0"
-				local modified = vim.bo[props.buf].modified
-
-				return {
-					icon and { " ", icon, " ", guibg = icon_color, guifg = helpers.contrast_color(icon_color) } or "",
-					" ",
-					{ filename, gui = modified and "bold,italic" or "bold" },
-					" ",
-					guibg = "#44406e",
-				}
-			end,
-		})
-	end,
-}
-
 local colorizer = {
 	"norcalli/nvim-colorizer.lua",
 	config = function()
@@ -134,9 +108,59 @@ local lualine = {
 		require("lualine").setup({
 			options = {
 				theme = "auto",
+				component_separators = { left = " ", right = " " },
+				section_separators = { left = " ", right = " " },
+				disabled_filetypes = {
+					statusline = { "neo-tree" },
+					winbar = { "neo-tree" },
+				},
+				always_divide_middle = true,
+				globalstatus = true,
+			},
+			sections = {
+				lualine_a = {
+					{
+						"mode",
+						icon = require("mini.icons").get("file", "init.lua"),
+					},
+				},
+				lualine_b = {
+					"branch",
+					{
+						"diff",
+						symbols = { added = "✚", modified = "", removed = "✖" },
+					},
+				},
+				lualine_c = {},
+			},
+			winbar = {
+				lualine_a = {
+					{
+						"buffers",
+						max_length = 0.5,
+					},
+					"diagnostics",
+				},
+			},
+			inactive_winbar = {
+				lualine_a = {
+					{
+						"buffers",
+						max_length = 0.5,
+					},
+					"diagnostics",
+				},
 			},
 		})
 	end,
 }
 
-return { icon, notify, noice, dressing, incline, colorizer, lualine }
+local indentline = {
+	"lukas-reineke/indent-blankline.nvim",
+	main = "ibl",
+	config = function()
+		require("ibl").setup()
+	end,
+}
+
+return { mini, notify, noice, dressing, colorizer, lualine, indentline }

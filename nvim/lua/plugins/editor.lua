@@ -185,6 +185,18 @@ local dap = {
 		"nvim-neotest/nvim-nio",
 		"theHamsta/nvim-dap-virtual-text",
 	},
+	keys = {
+		{ "<F5>", ":DapContinue<CR>" },
+		{ "<F6>", ":DapStepOver<CR>" },
+		{ "<F7>", ":DapStepInto<CR>" },
+		{ "<F8>", ":DapStepOut<CR>" },
+		{ "<leader>bp", ":DapToggleBreakpoint<CR>" },
+		{ "<leader>bn", ':DapNew<CR>|:lua require("dapui").open()<CR>' },
+		{ "<leader>bt", ':DapTerminate<CR>|:lua require("dapui").close()<CR>' },
+		{ "<F3>", ":lua require('dapui').toggle<CR>" },
+		{ "<leader>tm", ':DapToggleRepl<CR>|:lua require("jdtls").test_nearest_method()<CR>' },
+		{ "<leader>tc", ':DapToggleRepl<CR>|:lua require("jdtls").test_class()<CR>' },
+	},
 	config = function()
 		local dapui = require("dapui")
 		dapui.setup()
@@ -195,22 +207,29 @@ local dap = {
 		sign("DapBreakpoint", { text = "●", texthl = "DapBreakpoint", linehl = "", numhl = "" })
 		sign("DapBreakpointCondition", { text = "●", texthl = "DapBreakpointCondition", linehl = "", numhl = "" })
 		sign("DapLogPoint", { text = "◆", texthl = "DapLogPoint", linehl = "", numhl = "" })
-
-		vim.keymap.set("n", "<F5>", ":DapContinue<CR>")
-		vim.keymap.set("n", "<F6>", ":DapStepOver<CR>")
-		vim.keymap.set("n", "<F7>", ":DapStepInto<CR>")
-		vim.keymap.set("n", "<F8>", ":DapStepOut<CR>")
-		vim.keymap.set("n", "<leader>bp", ":DapToggleBreakpoint<CR>")
-		vim.keymap.set("n", "<leader>bn", ':DapNew<CR>|:lua require("dapui").open()<CR>')
-		vim.keymap.set("n", "<leader>bt", ':DapTerminate<CR>|:lua require("dapui").close()<CR>')
-		vim.keymap.set("n", "<F3>", dapui.toggle)
-		vim.keymap.set(
-			"n",
-			"<leader>tm",
-			':lua require("dapui").open()<CR>|:lua require("jdtls").test_nearest_method()<CR>'
-		)
-		vim.keymap.set("n", "<leader>tc", ':lua require("dapui").open()<CR>|:lua require("jdtls").test_class()<CR>')
 	end,
 }
 
-return { telescope, treesitter, neotree, gitsigns, dap }
+local grug = {
+	"MagicDuck/grug-far.nvim",
+	cmd = "GrugFar",
+	keys = {
+		{ "<leader>sr", ":GrugFar<CR>" },
+	},
+	config = function()
+		require("grug-far").setup()
+	end,
+}
+
+local peek = {
+	"toppair/peek.nvim",
+	ft = "markdown",
+	build = "deno task --quiet build:fast",
+	config = function()
+		require("peek").setup()
+		vim.api.nvim_create_user_command("PeekOpen", require("peek").open, {})
+		vim.api.nvim_create_user_command("PeekClose", require("peek").close, {})
+	end,
+}
+
+return { telescope, treesitter, neotree, gitsigns, dap, grug, peek }

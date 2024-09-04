@@ -174,7 +174,7 @@ local gitsigns = {
 		vim.keymap.set("n", "<leader>hD", function()
 			gitsigns.diffthis("~")
 		end)
-		vim.keymap.set("n", "<leader>td", gitsigns.toggle_deleted)
+		-- vim.keymap.set("n", "<leader>td", gitsigns.toggle_deleted)
 	end,
 }
 
@@ -232,4 +232,33 @@ local peek = {
 	end,
 }
 
-return { telescope, treesitter, neotree, gitsigns, dap, grug, peek }
+local neotest = {
+	{
+		"rcasia/neotest-java",
+		ft = "java",
+		keys = {
+			{ "<leader>td", ":lua require('neotest').run.run()<CR>" },
+		},
+	},
+	{
+		"nvim-neotest/neotest",
+		dependencies = {
+			"nvim-neotest/nvim-nio",
+			"nvim-lua/plenary.nvim",
+			"antoinemadec/FixCursorHold.nvim",
+			"nvim-treesitter/nvim-treesitter",
+		},
+		config = function()
+			require("neotest").setup({
+				adapters = {
+					require("neotest-java")({
+						ignore_wrapper = false,
+						junit_jar = "/Users/bang-uhyeon/.local/share/nvim/neotest-java/junit-platform-console-standalone-1.10.1.jar",
+					}),
+				},
+			})
+		end,
+	},
+}
+
+return { telescope, treesitter, neotree, gitsigns, dap, grug, peek, neotest }

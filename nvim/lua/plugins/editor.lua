@@ -40,10 +40,14 @@ local telescope = {
 		},
 	},
 	keys = {
-		{ "<leader>ff", ":Telescope fd<CR>" },
-		{ "<leader>fg", ":Telescope live_grep<CR>" },
-		{ "<leader>fb", ":Telescope buffers<CR>" },
-		{ "<leader>fo", ":Telescope oldfiles<CR>" },
+		{ "gd", ":Telescope lsp_definitions<CR>", silent = true, noremap = true },
+		{ "gr", ":Telescope lsp_references<CR>", silent = true, noremap = true },
+		{ "gi", ":Telescope lsp_implementations<CR>", silent = true, noremap = true },
+		{ "gt", ":Telescope lsp_type_definitions<CR>", silent = true, noremap = true },
+		{ "<leader>ff", ":Telescope fd<CR>", silent = true, noremap = true },
+		{ "<leader>fg", ":Telescope live_grep<CR>", silent = true, noremap = true },
+		{ "<leader>fb", ":Telescope buffers<CR>", silent = true, noremap = true },
+		{ "<leader>fo", ":Telescope oldfiles<CR>", silent = true, noremap = true },
 	},
 	config = function()
 		local telescope = require("telescope")
@@ -84,9 +88,9 @@ local neotree = {
 	branch = "v3.x",
 	dependencies = { "nvim-lua/plenary.nvim", "MunifTanjim/nui.nvim" },
 	keys = {
-		{ "<leader>1", ":Neotree filesystem toggle<CR>" },
-		{ "<leader>2", ":Neotree float git_status<CR>" },
-		{ "<leader>3", ":Neotree float buffers<CR>" },
+		{ "<leader>1", ":Neotree filesystem toggle<CR>", silent = true, noremap = true },
+		{ "<leader>2", ":Neotree float git_status<CR>", silent = true, noremap = true },
+		{ "<leader>3", ":Neotree float buffers<CR>", silent = true, noremap = true },
 	},
 	config = function()
 		require("neo-tree").setup({
@@ -129,27 +133,26 @@ local gitsigns = {
 
 		gitsigns.setup()
 
-		vim.keymap.set("n", "<leader>hs", gitsigns.stage_hunk)
-		vim.keymap.set("n", "<leader>hr", gitsigns.reset_hunk)
+		vim.keymap.set("n", "<leader>hs", gitsigns.stage_hunk, { silent = true, noremap = true })
+		vim.keymap.set("n", "<leader>hr", gitsigns.reset_hunk, { silent = true, noremap = true })
 		vim.keymap.set("v", "<leader>hs", function()
 			gitsigns.stage_hunk({ vim.fn.line("."), vim.fn.line("v") })
-		end)
+		end, { silent = true, noremap = true })
 		vim.keymap.set("v", "<leader>hr", function()
 			gitsigns.reset_hunk({ vim.fn.line("."), vim.fn.line("v") })
-		end)
-		vim.keymap.set("n", "<leader>hS", gitsigns.stage_buffer)
-		vim.keymap.set("n", "<leader>hu", gitsigns.undo_stage_hunk)
-		vim.keymap.set("n", "<leader>hR", gitsigns.reset_buffer)
-		vim.keymap.set("n", "<leader>hp", gitsigns.preview_hunk)
+		end, { silent = true, noremap = true })
+		vim.keymap.set("n", "<leader>hS", gitsigns.stage_buffer, { silent = true, noremap = true })
+		vim.keymap.set("n", "<leader>hu", gitsigns.undo_stage_hunk, { silent = true, noremap = true })
+		vim.keymap.set("n", "<leader>hR", gitsigns.reset_buffer, { silent = true, noremap = true })
+		vim.keymap.set("n", "<leader>hp", gitsigns.preview_hunk, { silent = true, noremap = true })
 		vim.keymap.set("n", "<leader>hb", function()
 			gitsigns.blame_line({ full = true })
-		end)
-		vim.keymap.set("n", "<leader>tb", gitsigns.toggle_current_line_blame)
-		vim.keymap.set("n", "<leader>hd", gitsigns.diffthis)
+		end, { silent = true, noremap = true })
+		vim.keymap.set("n", "<leader>tb", gitsigns.toggle_current_line_blame, { silent = true, noremap = true })
+		vim.keymap.set("n", "<leader>hd", gitsigns.diffthis, { silent = true, noremap = true })
 		vim.keymap.set("n", "<leader>hD", function()
 			gitsigns.diffthis("~")
-		end)
-		-- vim.keymap.set("n", "<leader>td", gitsigns.toggle_deleted)
+		end, { silent = true, noremap = true })
 	end,
 }
 
@@ -161,16 +164,21 @@ local dap = {
 		"theHamsta/nvim-dap-virtual-text",
 	},
 	keys = {
-		{ "<F5>", ":DapContinue<CR>" },
-		{ "<F6>", ":DapStepOver<CR>" },
-		{ "<F7>", ":DapStepInto<CR>" },
-		{ "<F8>", ":DapStepOut<CR>" },
-		{ "<leader>bp", ":DapToggleBreakpoint<CR>" },
-		{ "<leader>bn", ':DapNew<CR>|:lua require("dapui").open()<CR>' },
-		{ "<leader>bt", ':DapTerminate<CR>|:lua require("dapui").close()<CR>' },
-		{ "<F3>", ":lua require('dapui').toggle<CR>" },
-		{ "<leader>tm", ':DapToggleRepl<CR>|:lua require("jdtls").test_nearest_method()<CR>' },
-		{ "<leader>tc", ':DapToggleRepl<CR>|:lua require("jdtls").test_class()<CR>' },
+		{ "<F3>", ":lua require('dapui').toggle()<CR>", silent = true, noremap = true },
+		{ "<F5>", ":DapContinue<CR>", silent = true, noremap = true },
+		{ "<F6>", ":DapStepOver<CR>", silent = true, noremap = true },
+		{ "<F7>", ":DapStepInto<CR>", silent = true, noremap = true },
+		{ "<F8>", ":DapStepOut<CR>", silent = true, noremap = true },
+		{ "<leader>bp", ":DapToggleBreakpoint<CR>", silent = true, noremap = true },
+		{ "<leader>bn", ':DapNew<CR>|:lua require("dapui").open()<CR>', silent = true, noremap = true },
+		{ "<leader>bt", ':DapTerminate<CR>|:lua require("dapui").close()<CR>', silent = true, noremap = true },
+		{
+			"<leader>tm",
+			':DapToggleRepl<CR>|:lua require("jdtls").test_nearest_method()<CR>',
+			silent = true,
+			noremap = true,
+		},
+		{ "<leader>tc", ':DapToggleRepl<CR>|:lua require("jdtls").test_class()<CR>', silent = true, noremap = true },
 	},
 	config = function()
 		local dapui = require("dapui")

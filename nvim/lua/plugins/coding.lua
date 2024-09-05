@@ -34,7 +34,7 @@ local lazydev = {
 local increname = {
 	"smjonas/inc-rename.nvim",
 	keys = {
-		{ "<leader>rn", ":IncRename " },
+		{ "<leader>rn", ":IncRename ", silent = true, noremap = true },
 	},
 	config = function()
 		require("inc_rename").setup()
@@ -48,7 +48,13 @@ local refactoring = {
 		"nvim-treesitter/nvim-treesitter",
 	},
 	keys = {
-		{ "<leader>rr", ':lua require("refactoring").select_refactor()<CR>', mode = { "n", "x" } },
+		{
+			"<leader>rr",
+			':lua require("refactoring").select_refactor()<CR>',
+			mode = { "n", "x" },
+			silent = true,
+			noremap = true,
+		},
 	},
 	config = function()
 		require("refactoring").setup()

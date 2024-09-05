@@ -86,6 +86,8 @@ local neotree = {
 	dependencies = { "nvim-lua/plenary.nvim", "MunifTanjim/nui.nvim" },
 	keys = {
 		{ "<leader>1", ":Neotree filesystem toggle<CR>" },
+		{ "<leader>2", ":Neotree float git_status<CR>" },
+		{ "<leader>3", ":Neotree float buffers<CR>" },
 	},
 	config = function()
 		require("neo-tree").setup({

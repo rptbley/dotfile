@@ -1,32 +1,31 @@
 local mason_ensure_installed = { "bashls", "cssls", "html", "jdtls", "tsserver", "jsonls", "marksman", "lua_ls" }
-local lsp_config = { "bashls", "cssls", "html", "tsserver", "jsonls", "marksman", "lua_ls" }
+local mason_tools_ensure_installed = { "java-debug-adapter", "java-test" }
+local lsp_servers = { "bashls", "cssls", "html", "tsserver", "jsonls", "marksman", "lua_ls" }
+
+local handlers = {
+	["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, { border = "rounded" }),
+	["textDocument/signatureHelp"] = vim.lsp.with(vim.lsp.handlers.signature_help, { border = "rounded" }),
+}
 
 local lsp = {
 	"williamboman/mason.nvim",
 	build = ":MasonUpdate",
 	dependencies = {
+		"WhoIsSethDaniel/mason-tool-installer.nvim",
 		"williamboman/mason-lspconfig.nvim",
 		"neovim/nvim-lspconfig",
 		"hrsh7th/cmp-nvim-lsp",
 	},
 	config = function()
-		-- setup mason
+		-- setup mason, mason-lspconfig and mason-tool-installer
 		require("mason").setup()
-
-		-- setup mason-lspconfig and intall lsp servers
-		require("mason-lspconfig").setup({
-			ensure_installed = mason_ensure_installed,
-		})
+		require("mason-lspconfig").setup({ ensure_installed = mason_ensure_installed })
+		require("mason-tool-installer").setup({ ensure_installed = mason_tools_ensure_installed })
 
 		-- setup lspconfig
 		vim.diagnostic.config({ float = { border = "rounded" } })
 
 		vim.lsp.inlay_hint.enable(true)
-
-		local handlers = {
-			["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, { border = "rounded" }),
-			["textDocument/signatureHelp"] = vim.lsp.with(vim.lsp.handlers.signature_help, { border = "rounded" }),
-		}
 
 		local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
@@ -82,7 +81,7 @@ local lsp = {
 		}
 
 		local lspconfig = require("lspconfig")
-		for _, lsp in ipairs(lsp_config) do
+		for _, lsp in ipairs(lsp_servers) do
 			if lsp == "bashls" then
 				lspconfig[lsp].setup(bash_setup)
 			elseif lsp == "lua_ls" then
@@ -149,16 +148,7 @@ local jdtls = {
 			},
 		}
 
-		local handlers = {
-			["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, { border = "rounded" }),
-			["textDocument/signatureHelp"] = vim.lsp.with(vim.lsp.handlers.signature_help, { border = "rounded" }),
-		}
-
-		local config = {
-			flags = {
-				allow_incremental_sync = true,
-			},
-		}
+		local config = { flags = { allow_incremental_sync = true } }
 
 		config.cmd = {
 			home .. "/.sdkman/candidates/java/17.0.12-amzn/bin/java",
@@ -212,19 +202,8 @@ local jdtls = {
 						"java.util.Objects.requireNonNullElse",
 						"org.mockito.Mockito.*",
 					},
-					filteredTypes = {
-						"com.sun.*",
-						"io.micrometer.shaded.*",
-						"java.awt.*",
-						"jdk.*",
-						"sun.*",
-					},
-					importOrder = {
-						"java",
-						"javax",
-						"com",
-						"org",
-					},
+					filteredTypes = { "com.sun.*", "io.micrometer.shaded.*", "java.awt.*", "jdk.*", "sun.*" },
+					importOrder = { "java", "javax", "com", "org" },
 				},
 				sources = {
 					organizeImports = {
@@ -240,18 +219,9 @@ local jdtls = {
 				},
 				configuration = {
 					runtimes = {
-						{
-							name = "JavaSE-17",
-							path = home .. "/.sdkman/candidates/java/17.0.12-amzn/",
-						},
-						{
-							name = "JavaSE-11",
-							path = home .. "/.sdkman/candidates/java/11.0.18-ms/",
-						},
-						{
-							name = "JavaSE-1.8",
-							path = home .. "/.sdkman/candidates/java/8.0.362-amzn/",
-						},
+						{ name = "JavaSE-17", path = home .. "/.sdkman/candidates/java/17.0.12-amzn/" },
+						{ name = "JavaSE-11", path = home .. "/.sdkman/candidates/java/11.0.18-ms/" },
+						{ name = "JavaSE-1.8", path = home .. "/.sdkman/candidates/java/8.0.362-amzn/" },
 					},
 				},
 			},

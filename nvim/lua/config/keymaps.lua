@@ -1,12 +1,15 @@
 local keymap = vim.keymap.set
-local opt = { noremap = true }
+local opt = { noremap = true, silent = true }
 
 -- increment/decrement
 keymap("n", "+", "<C-a>")
 keymap("n", "-", "<C-x>")
 
 -- neovim native lsp api keymaps
-keymap("n", "gd", ":CustomGoToDefinition<CR>", opt)
+keymap("n", "gd", vim.lsp.buf.definition, opt)
+keymap("n", "gr", vim.lsp.buf.references, opt)
+keymap("n", "gi", vim.lsp.buf.implementation, opt)
+keymap("n", "gt", vim.lsp.buf.type_definition, opt)
 keymap("n", "<leader>ca", vim.lsp.buf.code_action, opt)
 keymap("n", "<leader>p", vim.lsp.buf.signature_help, opt)
 keymap("n", "<leader>d", vim.diagnostic.open_float, opt)

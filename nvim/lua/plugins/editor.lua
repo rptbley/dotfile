@@ -39,7 +39,6 @@ local telescope = {
 			build = "make",
 		},
 	},
-	lazy = false,
 	keys = {
 		{ "<leader>ff", ":Telescope fd<CR>" },
 		{ "<leader>fg", ":Telescope live_grep<CR>" },
@@ -78,31 +77,6 @@ local telescope = {
 		})
 
 		telescope.load_extension("fzf")
-
-		-- add GoToDefinition custom command
-		vim.api.nvim_create_user_command("CustomGoToDefinition", function()
-			local bufnr = vim.api.nvim_get_current_buf()
-			local params = vim.lsp.util.make_position_params()
-			local current_buffer_uri = params.textDocument.uri
-
-			vim.lsp.buf_request_all(bufnr, "textDocument/definition", params, function(results_per_client)
-				local result_buffer_uri = ""
-
-				for key, value in pairs(results_per_client[1].result[1]) do
-					local lowercaseKey = string.lower(key)
-
-					if string.find(lowercaseKey, "uri") then
-						result_buffer_uri = value
-					end
-				end
-
-				if current_buffer_uri == result_buffer_uri then
-					builtin.lsp_references()
-				else
-					builtin.lsp_definitions()
-				end
-			end)
-		end, {})
 	end,
 }
 
@@ -232,33 +206,4 @@ local peek = {
 	end,
 }
 
-local neotest = {
-	{
-		"rcasia/neotest-java",
-		ft = "java",
-		keys = {
-			{ "<leader>td", ":lua require('neotest').run.run()<CR>" },
-		},
-	},
-	{
-		"nvim-neotest/neotest",
-		dependencies = {
-			"nvim-neotest/nvim-nio",
-			"nvim-lua/plenary.nvim",
-			"antoinemadec/FixCursorHold.nvim",
-			"nvim-treesitter/nvim-treesitter",
-		},
-		config = function()
-			require("neotest").setup({
-				adapters = {
-					require("neotest-java")({
-						ignore_wrapper = false,
-						junit_jar = "/Users/bang-uhyeon/.local/share/nvim/neotest-java/junit-platform-console-standalone-1.10.1.jar",
-					}),
-				},
-			})
-		end,
-	},
-}
-
-return { telescope, treesitter, neotree, gitsigns, dap, grug, peek, neotest }
+return { telescope, treesitter, neotree, gitsigns, dap, grug, peek }

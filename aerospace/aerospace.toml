@@ -160,8 +160,8 @@ alt-shift-l = ['join-with right', 'mode main']
 [workspace-to-monitor-force-assignment]
 1 = 'LG FULL HD'
 2 = 'V28UE'
-3 = 'V28UE'
-4 = 'Built-in Retina Display'
+3 = 'Built-in Retina Display'
+4 = 'V28UE'
 
 # add some filtering on windows
 [[on-window-detected]]

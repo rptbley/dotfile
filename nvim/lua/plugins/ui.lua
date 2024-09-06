@@ -9,13 +9,6 @@ local mini = {
 			mini_icons.mock_nvim_web_devicons()
 		end,
 	},
-	{
-		"echasnovski/mini.animate",
-		version = "*",
-		config = function()
-			require("mini.animate").setup()
-		end,
-	},
 }
 
 local notify = {
@@ -149,36 +142,22 @@ local lualine = {
 			},
 			sections = {
 				lualine_a = {
-					{
-						"mode",
-						icon = require("mini.icons").get("file", "init.lua"),
-					},
+					{ "mode", icon = require("mini.icons").get("file", "init.lua") },
 				},
 				lualine_b = {
 					"branch",
-					{
-						"diff",
-						symbols = { added = "✚", modified = "", removed = "✖" },
-					},
+					{ "diff", symbols = { added = "✚", modified = "", removed = "✖" } },
 				},
-				lualine_c = {},
+				lualine_c = { "diagnostics" },
 			},
 			winbar = {
 				lualine_a = {
-					{
-						"buffers",
-						max_length = 0.5,
-					},
-					"diagnostics",
+					{ "buffers", max_length = 0.5 },
 				},
 			},
 			inactive_winbar = {
 				lualine_a = {
-					{
-						"buffers",
-						max_length = 0.5,
-					},
-					"diagnostics",
+					{ "buffers", max_length = 0.5 },
 				},
 			},
 		})

@@ -138,7 +138,7 @@ local lualine = {
 					winbar = { "neo-tree" },
 				},
 				always_divide_middle = true,
-				globalstatus = true,
+				globalstatus = false,
 			},
 			sections = {
 				lualine_a = {

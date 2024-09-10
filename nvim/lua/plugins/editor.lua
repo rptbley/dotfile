@@ -18,6 +18,7 @@ local treesitter = {
 				"java",
 				"javascript",
 				"typescript",
+				"tsx",
 				"toml",
 				"vim",
 				"yaml",

@@ -167,4 +167,11 @@ local catppuccin = {
 	end,
 }
 
-return { tokyonight, everforest, catppuccin }
+local darcula = {
+	"xiantang/darcula-dark.nvim",
+	dependencies = {
+		"nvim-treesitter/nvim-treesitter",
+	},
+}
+
+return { tokyonight, everforest, catppuccin, darcula }

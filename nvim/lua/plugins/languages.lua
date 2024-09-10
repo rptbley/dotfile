@@ -61,6 +61,12 @@ local lsp = {
 		local typescript_setup = {
 			handlers = handlers,
 			capabilities = capabilities,
+			root_dir = require("lspconfig.util").root_pattern(
+				"package.json",
+				"tsconfig.json",
+				".git",
+				"webpack.config.js"
+			),
 			init_options = {
 				preferences = {
 					includeInlayParameterNameHints = "none",

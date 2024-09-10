@@ -14,8 +14,9 @@ local autopairs = {
 
 local ts_comment = {
 	"folke/ts-comments.nvim",
-	ft = { "typescript", "typescriptreact", "javascript", "javascriptreact" },
 	opts = {},
+	event = "VeryLazy",
+	enabled = vim.fn.has("nvim-0.10.1") == 1,
 }
 
 local lazydev = {

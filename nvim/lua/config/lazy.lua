@@ -17,4 +17,4 @@ require("lazy").setup({
 	},
 })
 
-vim.cmd([[colorscheme darcula-dark]])
+vim.cmd([[colorscheme catppuccin]])

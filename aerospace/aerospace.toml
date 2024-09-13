@@ -179,3 +179,11 @@ run = ['layout floating']
 [[on-window-detected]]
 if.app-id = 'com.example.app'
 run = ['layout floating']
+
+[[on-window-detected]]
+if.app-id = 'com.apple.Preview'
+run = ['layout floating']
+
+[[on-window-detected]]
+if.app-id = 'com.apple.ScreenContinuity'
+run = ['layout floating']

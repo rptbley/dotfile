@@ -24,7 +24,7 @@ bold_font        SF Mono Heavy
 italic_font      SF Mono Medium Italic
 bold_italic_font SF Mono Heavy Italic
 
-font_size 12.0
+font_size 11.0
 
 #: Font size (in pts).
 
@@ -2531,6 +2531,6 @@ editor /opt/homebrew/bin/nvim
 
 
 # BEGIN_KITTY_THEME
-# Catppuccin-Frappe
+# Everforest Dark Hard
 include current-theme.conf
 # END_KITTY_THEME

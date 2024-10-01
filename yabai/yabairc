@@ -22,7 +22,7 @@ yabai -m config \
 # app list
 CHAT_APP="(NateOn|Mattermost)"
 WORK_APP="(Arc|kitty|IntelliJ IDEA)"
-USE_APP="(Arc|kitty|IntelliJ IDEA|카카오톡|NateOn|Mattermost)"
+USE_APP="(Arc|kitty|IntelliJ IDEA|NateOn|Mattermost)"
 OPACITY_APP="(kitty|IntelliJ IDEA)"
 
 # chat space

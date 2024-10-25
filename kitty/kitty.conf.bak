@@ -2531,6 +2531,6 @@ editor /opt/homebrew/bin/nvim
 
 
 # BEGIN_KITTY_THEME
-# Catppuccin-Frappe
+# Everforest Dark Hard
 include current-theme.conf
 # END_KITTY_THEME

@@ -42,12 +42,12 @@ local everforest = {
 			---Some plugins support highlighting error/warning/info/hint texts, by
 			---default these texts are only underlined, but you can use this option to
 			---also highlight the background of them.
-			diagnostic_text_highlight = false,
+			diagnostic_text_highlight = true,
 			---Which colour the diagnostic text should be. Options are `"grey"` or `"coloured"` (default)
 			diagnostic_virtual_text = "coloured",
 			---Some plugins support highlighting error/warning/info/hint lines, but this
 			---feature is disabled by default in this colour scheme.
-			diagnostic_line_highlight = false,
+			diagnostic_line_highlight = true,
 			---By default, this color scheme won't colour the foreground of |spell|, instead
 			---colored under curls will be used. If you also want to colour the foreground,
 			---set this option to `true`.

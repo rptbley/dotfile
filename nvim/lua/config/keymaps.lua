@@ -1,6 +1,9 @@
 local keymap = vim.keymap.set
 local opt = { noremap = true, silent = true }
 
+-- redo
+keymap("n", "U", "<C-r>")
+
 -- increment/decrement
 keymap("n", "+", "<C-a>")
 keymap("n", "-", "<C-x>")

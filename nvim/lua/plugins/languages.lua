@@ -1,7 +1,17 @@
-local mason_ensure_installed =
-	{ "clangd", "bashls", "cssls", "html", "jdtls", "tsserver", "jsonls", "marksman", "lua_ls" }
+local mason_ensure_installed = {
+	"clangd",
+	"bashls",
+	"cssls",
+	"html",
+	"jdtls",
+	"tsserver",
+	"jsonls",
+	"marksman",
+	"lua_ls",
+	"dockerls",
+}
 local mason_tools_ensure_installed = { "java-debug-adapter", "java-test" }
-local lsp_servers = { "clangd", "bashls", "cssls", "html", "tsserver", "jsonls", "marksman", "lua_ls" }
+local lsp_servers = { "clangd", "bashls", "cssls", "html", "tsserver", "jsonls", "marksman", "lua_ls", "dockerls" }
 
 local handlers = {
 	["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, { border = "rounded" }),

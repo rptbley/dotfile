@@ -122,8 +122,8 @@
                 {
                     "identifiers": {
                         "is_keyboard": true,
-                        "product_id": 668,
-                        "vendor_id": 76
+                        "product_id": 591,
+                        "vendor_id": 1452
                     },
                     "simple_modifications": [
                         {
@@ -139,8 +139,8 @@
                 {
                     "identifiers": {
                         "is_keyboard": true,
-                        "product_id": 591,
-                        "vendor_id": 1452
+                        "product_id": 668,
+                        "vendor_id": 76
                     },
                     "simple_modifications": [
                         {
@@ -149,7 +149,7 @@
                         },
                         {
                             "from": { "key_code": "left_control" },
-                            "to": [{ "key_code": "f19" }]
+                            "to": [{ "key_code": "caps_lock" }]
                         }
                     ]
                 }

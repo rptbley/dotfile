@@ -57,6 +57,7 @@
             },
             "devices": [
                 {
+                    "disable_built_in_keyboard_if_exists": true,
                     "fn_function_keys": [
                         {
                             "from": { "key_code": "f1" },
@@ -141,6 +142,23 @@
                         "is_keyboard": true,
                         "product_id": 668,
                         "vendor_id": 76
+                    },
+                    "simple_modifications": [
+                        {
+                            "from": { "key_code": "caps_lock" },
+                            "to": [{ "key_code": "left_control" }]
+                        },
+                        {
+                            "from": { "key_code": "left_control" },
+                            "to": [{ "key_code": "caps_lock" }]
+                        }
+                    ]
+                },
+                {
+                    "identifiers": {
+                        "is_keyboard": true,
+                        "product_id": 835,
+                        "vendor_id": 1452
                     },
                     "simple_modifications": [
                         {

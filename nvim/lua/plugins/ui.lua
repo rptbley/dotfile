@@ -18,6 +18,7 @@ local notify = {
 		require("notify").setup({
 			render = "wrapped-compact",
 			stages = "fade",
+			background_colour = "#000000",
 		})
 	end,
 }

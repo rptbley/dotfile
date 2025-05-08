@@ -174,7 +174,14 @@ local formatting = {
 		require("conform").setup({
 			formatters = {
 				prettier = {
-					prepend_args = { "--single-quote", "--trailing-comma es5", "--tab-width 2", "--no-semi" },
+					prepend_args = {
+						"--single-quote",
+						"--trailing-comma es5",
+						"--tab-width 2",
+						"--no-semi",
+						"--print-width",
+						"200",
+					},
 				},
 			},
 			formatters_by_ft = {

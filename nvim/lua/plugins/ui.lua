@@ -151,16 +151,6 @@ local lualine = {
 				},
 				lualine_c = { "diagnostics" },
 			},
-			winbar = {
-				lualine_a = {
-					{ "buffers", max_length = 0.5 },
-				},
-			},
-			inactive_winbar = {
-				lualine_a = {
-					{ "buffers", max_length = 0.5 },
-				},
-			},
 		})
 	end,
 }
@@ -173,4 +163,26 @@ local indentline = {
 	end,
 }
 
-return { mini, notify, noice, dressing, colorizer, lualine, indentline }
+local bufferline = {
+	"akinsho/bufferline.nvim",
+	version = "*",
+	dependencies = "nvim-tree/nvim-web-devicons",
+	after = "catppuccin",
+	config = function()
+		require("bufferline").setup({
+			highlights = require("catppuccin.groups.integrations.bufferline").get(),
+			options = {
+				offsets = {
+					{
+						filetype = "neo-tree",
+						text = "File Explorer",
+						text_align = "center",
+						separator = true,
+					},
+				},
+			},
+		})
+	end,
+}
+
+return { mini, notify, noice, dressing, colorizer, lualine, indentline, bufferline }

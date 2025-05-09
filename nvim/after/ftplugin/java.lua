@@ -77,7 +77,7 @@ config.settings = {
 			includeDecompiledSources = true,
 		},
 		format = {
-			enabled = true,
+			enabled = false,
 			settings = {
 				url = vim.fn.stdpath("config") .. "/lang_servers/intellij-java-google-style.xml",
 				profile = "GoogleStyle",
@@ -118,6 +118,7 @@ config.settings = {
 		},
 		configuration = {
 			runtimes = {
+				{ name = "JavaSE-21", path = home .. "/.sdkman/candidates/java/21.0.6-amzn/" },
 				{ name = "JavaSE-17", path = home .. "/.sdkman/candidates/java/17.0.12-amzn/" },
 				{ name = "JavaSE-11", path = home .. "/.sdkman/candidates/java/11.0.18-ms/" },
 				{ name = "JavaSE-1.8", path = home .. "/.sdkman/candidates/java/8.0.362-amzn/" },

@@ -184,7 +184,7 @@ local dap = {
 	config = function()
 		local dapui = require("dapui")
 		dapui.setup()
-		require("nvim-dap-virtual-text").setup()
+		require("nvim-dap-virtual-text").setup({})
 
 		local sign = vim.fn.sign_define
 

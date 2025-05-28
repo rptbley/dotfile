@@ -38,7 +38,7 @@ local increname = {
 		{ "<leader>rn", ":IncRename ", silent = true, noremap = true },
 	},
 	config = function()
-		require("inc_rename").setup()
+		require("inc_rename").setup({})
 	end,
 }
 
@@ -58,7 +58,7 @@ local refactoring = {
 		},
 	},
 	config = function()
-		require("refactoring").setup()
+		require("refactoring").setup({})
 	end,
 }
 

@@ -7,11 +7,11 @@ local catppuccin = {
 			flavour = "frappe", -- latte, frappe, macchiato, mocha
 			background = { -- :h background
 				light = "latte",
-				dark = "frappe",
+				dark = "mocha",
 			},
 			transparent_background = false, -- disables setting the background color.
 			show_end_of_buffer = false, -- shows the '~' characters after the end of buffers
-			term_colors = true, -- sets terminal colors (e.g. `g:terminal_color_0`)
+			term_colors = false, -- sets terminal colors (e.g. `g:terminal_color_0`)
 			dim_inactive = {
 				enabled = false, -- dims the background color of inactive window
 				shade = "dark",
@@ -24,67 +24,37 @@ local catppuccin = {
 				comments = { "italic" }, -- Change the style of comments
 				conditionals = { "italic" },
 				loops = {},
-				functions = { "italic" },
+				functions = {},
 				keywords = {},
 				strings = {},
 				variables = {},
 				numbers = {},
 				booleans = {},
 				properties = {},
-				types = { "italic" },
+				types = {},
 				operators = {},
-				-- miscs = {}, -- Uncomment to turn off hard-coded styles
 			},
 			color_overrides = {},
 			custom_highlights = {},
 			default_integrations = true,
 			integrations = {
-				cmp = true,
 				gitsigns = true,
-				grug_far = true,
-				indent_blankline = {
-					enabled = false,
-				},
-				neotree = true,
-				noice = true,
-				dap = true,
-				dap_ui = true,
-				native_lsp = {
-					enabled = true,
-					virtual_text = {
-						errors = { "italic" },
-						hints = { "italic" },
-						warnings = { "italic" },
-						information = { "italic" },
-						ok = { "italic" },
-					},
-					underlines = {
-						errors = { "underline" },
-						hints = { "underline" },
-						warnings = { "underline" },
-						information = { "underline" },
-						ok = { "underline" },
-					},
-					inlay_hints = {
-						background = true,
-					},
-				},
 				treesitter = true,
-				notify = false,
-				telescope = {
+				mini = {
+					enabled = true,
+					indentscope_color = "",
+				},
+				snacks = { enabled = true },
+				blink_cmp = true,
+				indent_blankline = {
 					enabled = true,
 				},
-				-- For more plugins integrations please scroll down (https://github.com/catppuccin/nvim#integrations)
+				lsp_saga = true,
 			},
 		})
+
+		vim.cmd.colorscheme("catppuccin")
 	end,
 }
 
-local darcula = {
-	"xiantang/darcula-dark.nvim",
-	dependencies = {
-		"nvim-treesitter/nvim-treesitter",
-	},
-}
-
-return { catppuccin, darcula }
+return catppuccin

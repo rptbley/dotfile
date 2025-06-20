@@ -3,12 +3,14 @@ My MacOS Terminal Settings
 
 What I use
 ----------
-- **[homebrew](https://brew.sh/)** for package manager.
 - **[kitty](https://sw.kovidgoyal.net/kitty/)** for terminal emulator.
 - **[neovim](https://neovim.io/)** for editing text, config etc.
+- **[deno](https://deno.com/)** for run markdown preview.
+- **[oh-my-zsh](https://ohmyz.sh/#install)** for powerful terminal.
+- **[powerlevel10k](https://github.com/romkatv/powerlevel10k)** for beautiful terminal command line.
+- **[yabai](https://github.com/koekeishiya/yabai)** for window manager.
+- **[skhd](https://github.com/koekeishiya/skhd)** for yabai keymapping.
 - **[karabiner](https://karabiner-elements.pqrs.org/)** for keyboard custom keymapping.
-- **[aerospace](https://github.com/nikitabobko/AeroSpace)** for window tiling manager.
-- **[0xProto Nerd Font Mono](https://github.com/0xType/0xProto)** for font.
 
 How to apply this config
 -------------------------------
@@ -50,7 +52,18 @@ brew install neovim deno
 brew install --cask karabiner-elements
 ```
 
-7. Install aerospace
+Installation
+------------
+### Install homebrew using macos terminal.
+
 ```bash
-brew install --cask nikitabobko/tap/aerospace
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+### Install packages by homebrew
+```bash
+brew install deno eza fd fzf lazygit neovim nvm tmux tree-sitter
+brew install --cask karabiner-elements kitty raycast
+brew install koekeishiya/formulae/yabai
+brew install koekeishiya/formulae/skhd
 ```

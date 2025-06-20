@@ -13,8 +13,9 @@ vim.opt.rtp:prepend(vim.env.LAZY or lazypath)
 
 require("lazy").setup({
 	spec = {
-		{ import = "plugins" },
+		{ import = "plugins/syntax" },
+		{ import = "plugins/util" },
+		{ import = "plugins/language" },
+		{ import = "plugins/ui" },
 	},
 })
-
-vim.cmd([[colorscheme catppuccin]])

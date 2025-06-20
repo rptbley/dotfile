@@ -11,11 +11,6 @@ keymap("n", "-", "<C-x>")
 -- remove search highlights
 keymap("n", "<leader><Esc>", ":noh<CR>", opt)
 
--- neovim native lsp api keymaps
-keymap("n", "<leader>ca", vim.lsp.buf.code_action, opt)
-keymap("n", "<leader>p", vim.lsp.buf.signature_help, opt)
-keymap("n", "<leader>d", vim.diagnostic.open_float, opt)
-
 -- split window
 keymap("n", "<leader>|", ":rightbelow vsplit<CR>", opt)
 keymap("n", "<leader>-", ":belowright split<CR>", opt)
@@ -35,7 +30,6 @@ keymap({ "n", "x" }, "<C-k>", "<C-w>k", opt)
 keymap({ "n", "x" }, "<C-l>", "<C-w>l", opt)
 
 -- buffer control
-keymap("n", "<leader>w", ":bdelete<CR>", opt)
 keymap("n", "[b", ":bprevious<CR>", opt)
 keymap("n", "]b", ":bnext<CR>", opt)
 

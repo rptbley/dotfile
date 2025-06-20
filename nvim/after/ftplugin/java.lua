@@ -20,7 +20,7 @@ local path_to_config = path_to_jdtls .. "/config_mac"
 local lombok_path = path_to_jdtls .. "/lombok.jar"
 
 -- 💀
-local path_to_jar = path_to_jdtls .. "/plugins/org.eclipse.equinox.launcher_1.6.900.v20240613-2009.jar"
+local path_to_jar = path_to_jdtls .. "/plugins/org.eclipse.equinox.launcher_1.7.0.v20250331-1702.jar"
 
 local bundles = {
 	vim.fn.glob(path_to_jdebug .. "/extension/server/com.microsoft.java.debug.plugin-*.jar", true),
@@ -50,7 +50,7 @@ local capabilities = {
 local config = { flags = { allow_incremental_sync = true } }
 
 config.cmd = {
-	home .. "/.sdkman/candidates/java/17.0.12-amzn/bin/java",
+	home .. "/.sdkman/candidates/java/21.0.6-amzn/bin/java",
 	"-Declipse.application=org.eclipse.jdt.ls.core.id1",
 	"-Dosgi.bundles.defaultStartLevel=4",
 	"-Declipse.product=org.eclipse.jdt.ls.core.product",

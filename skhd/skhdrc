@@ -38,6 +38,7 @@ ctrl + cmd - d : yabai -m window --resize right:-20:0
 alt - s: yabai -m display --focus west
 alt - g: yabai -m display --focus east
 alt - b: yabai -m display --focus south
+alt - e: yabai -m display --focus north
 
 # float / unfloat window and center on screen
 alt - t : yabai -m window --toggle float --grid 4:4:1:1:2:2

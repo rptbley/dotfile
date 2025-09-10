@@ -46,14 +46,11 @@ alt - t : yabai -m window --toggle float --grid 4:4:1:1:2:2
 # maximize a window
 shift + alt - m : yabai -m window --toggle zoom-fullscreen
 
-# balance out tree of windows (resize to occupy same area)
-shift + alt - e : yabai -m space --balance
-
 # move window to display left and right
 shift + alt - s : yabai -m window --display west; yabai -m display --focus west;
 shift + alt - g : yabai -m window --display east; yabai -m display --focus east;
 shift + alt - b : yabai -m window --display south; yabai -m display --focus south;
-shift + alt - e : yabai -m window --display south; yabai -m display --focus north;
+shift + alt - e : yabai -m window --display north; yabai -m display --focus north;
 
 #move prev and next space
 shift + alt - p : yabai -m space --focus prev;

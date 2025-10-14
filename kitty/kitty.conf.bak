@@ -2535,6 +2535,6 @@ editor /opt/homebrew/bin/nvim
 
 
 # BEGIN_KITTY_THEME
-# Catppuccin-Frappe
+# OneDark-Pro
 include current-theme.conf
 # END_KITTY_THEME

@@ -25,6 +25,7 @@ local lspsaga = {
 		keymap("n", "K", ":Lspsaga hover_doc<CR>", opt)
 		keymap("n", "[e", ":Lspsaga diagnostic_jump_prev<CR>", opt)
 		keymap("n", "]e", ":Lspsaga diagnostic_jump_next<CR>", opt)
+		keymap("n", "E", ":Lspsaga show_cursor_diagnostic<CR>", opt)
 	end,
 }
 

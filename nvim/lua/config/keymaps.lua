@@ -8,6 +8,10 @@ keymap("n", "U", "<C-r>")
 keymap("n", "+", "<C-a>")
 keymap("n", "-", "<C-x>")
 
+-- move carret page up/down and replace window center
+keymap("n", "<C-u>", "<C-u>zz", opt)
+keymap("n", "<C-d>", "<C-d>zz", opt)
+
 -- remove search highlights
 keymap("n", "<leader><Esc>", ":noh<CR>", opt)
 

@@ -335,6 +335,7 @@ modify_font baseline 0
 #: zero and one to make the indicator less visible.
 
 # scrollback_pager less --chop-long-lines --RAW-CONTROL-CHARS +INPUT_LINE_NUMBER
+scrollback_pager nvim -c 'set ft=ansi' -
 
 #: Program with which to view scrollback in a new window. The
 #: scrollback buffer is passed as STDIN to this program. If you change
@@ -1396,7 +1397,7 @@ editor /opt/homebrew/bin/nvim
 #: See rc_custom_auth <https://sw.kovidgoyal.net/kitty/remote-
 #: control/#rc-custom-auth> for details.
 
-# allow_remote_control no
+allow_remote_control yes
 
 #: Allow other programs to control kitty. If you turn this on, other
 #: programs can control all aspects of kitty, including sending text
@@ -1835,7 +1836,7 @@ editor /opt/homebrew/bin/nvim
 #: The full list of actions that can be mapped to key presses is
 #: available here <https://sw.kovidgoyal.net/kitty/actions/>.
 
-# kitty_mod ctrl+shift
+kitty_mod ctrl+shift
 
 #: Special modifier key alias for default shortcuts. You can change
 #: the value of this option to alter all default shortcuts that use
@@ -1967,7 +1968,7 @@ editor /opt/homebrew/bin/nvim
 
 #: Browse scrollback buffer in pager
 
-# map kitty_mod+h show_scrollback
+map kitty_mod+h show_scrollback
 
 #::  You can pipe the contents of the current screen and history
 #::  buffer as STDIN to an arbitrary program using launch --stdin-
@@ -1981,7 +1982,7 @@ editor /opt/homebrew/bin/nvim
 
 #: Browse output of the last shell command in pager
 
-# map kitty_mod+g show_last_command_output
+map kitty_mod+g show_last_command_output
 
 #::  You can also define additional shortcuts to get the command
 #::  output. For example, to get the first command output on screen::
@@ -2535,6 +2536,6 @@ editor /opt/homebrew/bin/nvim
 
 
 # BEGIN_KITTY_THEME
-# Catppuccin-Frappe
+# Nord
 include current-theme.conf
 # END_KITTY_THEME

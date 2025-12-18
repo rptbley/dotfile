@@ -19,6 +19,7 @@ options.swapfile = false
 options.title = true
 options.termguicolors = true
 options.cursorline = true
+options.signcolumn = 'number'
 vim.opt.clipboard = "unnamedplus"
 vim.opt.path:append({ "**" })
 vim.opt.wildignore:append({ "*/node_modules/*" })

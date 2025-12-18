@@ -9,7 +9,7 @@ local snacks = {
 		notifier = { enabled = true },
 		picker = { enabled = true },
 		scope = { enabled = true },
-		scroll = { enabled = true },
+		scroll = { enabled = false },
 		words = { enabled = true },
 	},
 	keys = {

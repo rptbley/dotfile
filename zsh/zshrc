@@ -154,7 +154,6 @@ alias ls='eza -l --icons=always --color=always'
 alias la='eza -a -l --icons=always --color=always'
 alias lt='eza -a -l -T --icons=always --color=always -L=1'
 alias lts='eza -a -l -T --icons=always --color=always'
-alias gemini='npx https://github.com/google-gemini/gemini-cli'
 
 export NVM_DIR="$HOME/.nvm"
   [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
@@ -186,3 +185,11 @@ if [ -n "$TMUX" ]; then
         update_tmux_pane_title
     }
 fi
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/bang-uhyeon/.local/bin:$PATH"
+export PATH="/Users/bang-uhyeon/.local/bin:$PATH"
+
+# Added by Antigravity IDE
+export PATH="/Users/bang-uhyeon/.antigravity-ide/antigravity-ide/bin:$PATH"

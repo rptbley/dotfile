@@ -2,7 +2,7 @@
 #   'exec-and-forget borders active_color=0xffffffff inactive_color=0xff737994 style=round width=1.0'
 # ]
 
-start-at-login = true
+start-at-login = false
 
 enable-normalization-flatten-containers = true
 enable-normalization-opposite-orientation-for-nested-containers = true

@@ -121,6 +121,14 @@ fi
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
+ssh() {
+  if [[ $TERM == xterm-kitty ]] && (( $+commands[kitten] )); then
+    kitten ssh "$@"
+  else
+    command ssh "$@"
+  fi
+}
+
 call_api_log() {
   date="$1"
 

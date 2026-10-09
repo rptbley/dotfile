@@ -10,20 +10,13 @@ yabai -m config \
           mouse_follows_focus     on \
           mouse_modifier          alt \
           mouse_action1           resize \
-          mouse_action2           swap \
-          window_opacity          on \
-          window_opacity_duration 0.3 \
-          active_window_opacity   0.85 \
-          normal_window_opacity   0.5 \
-          window_animation_duration 0.2 \
-          window_animation_easing easeOutBack
+          mouse_action2           swap
 
 
 # app list
 CHAT_APP="(NateOn|Mattermost)"
 WORK_APP="(Arc|kitty|IntelliJ IDEA|Termius|Cursor|MySQLWorkbench|iTerm2|Notion|Google Chrome|Claude)"
 USE_APP="(Arc|kitty|IntelliJ IDEA|NateOn|Mattermost|알라딘 ebook|Termius|ChatGPT|Cursor|MySQLWorkbench|iTerm2|Safari|Notion|Google Chrome|Claude)"
-OPACITY_APP="(kitty|IntelliJ IDEA)"
 
 # chat space
 chat_space_number=$(yabai -m query --windows | jq -r '.[] | select(.app == "Mattermost") | .space')

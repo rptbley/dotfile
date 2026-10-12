@@ -2541,6 +2541,6 @@ map kitty_mod+g show_last_command_output
 
 
 # BEGIN_KITTY_THEME
-# Gruvbox Dark Soft
+# Catppuccin-Frappe
 include current-theme.conf
 # END_KITTY_THEME

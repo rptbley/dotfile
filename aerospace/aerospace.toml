@@ -2,6 +2,14 @@
 #   'exec-and-forget borders active_color=0xffffffff inactive_color=0xff737994 style=round width=1.0'
 # ]
 
+config-version = 2
+
+# v2부터는 직접 적어야 함 (안 적으면 빈 배열이 됨)
+persistent-workspaces = ['1', '2', '3', '4', '5', '6', '7']
+
+# 파일을 저장하면 설정을 자동으로 다시 읽음
+auto-reload-config = true
+
 start-at-login = false
 
 enable-normalization-flatten-containers = true
@@ -17,6 +25,28 @@ on-focus-changed = ['move-mouse window-lazy-center']
 on-focused-monitor-changed = ['move-mouse window-lazy-center']
 
 automatically-unhide-macos-hidden-apps = false
+
+on-window-detected = [
+    # IntelliJ: Diff 창만 플로팅
+    {
+        if = "test %{app-bundle-id} = com.jetbrains.intellij && test %{window-title} ~= 'Diff Between'",
+        run = 'layout floating',
+    },
+    # 카카오톡: 메인 창(제목에 '카카오톡' 포함)만 타일링, 나머지(채팅창 등)는 플로팅
+    {
+        if = 'test %{app-bundle-id} = com.kakao.KakaoTalkMac && test-not %{window-title} ~= 카카오톡',
+        run = 'layout floating',
+    },
+    # 네이트온: 제목이 있는 창은 플로팅
+    {
+        if = "test %{app-bundle-id} = com.skcommunications.NateOn && test %{window-title} ~= '.'",
+        run = 'layout floating',
+    },
+    {
+        if = 'test %{app-bundle-id} = com.apple.finder',
+        run = 'layout floating',
+    },
+]
 
 [key-mapping]
     preset = 'qwerty'
@@ -72,8 +102,31 @@ automatically-unhide-macos-hidden-apps = false
     alt-shift-semicolon = 'mode service'
     alt-shift-quote = 'mode monitor'
 
+    # iPad 원격용 단일 모디파이어 모드 진입
+    alt-m = 'mode move'
+    alt-semicolon = 'mode service'
+    alt-quote = 'mode monitor'
+
     alt-shift-b = 'balance-sizes'
     alt-shift-m = 'fullscreen'
+
+# alt-m 진입. hjkl은 모드 유지(연속 이동), 숫자/문자는 창 보내고 따라간 뒤 main 복귀
+[mode.move.binding]
+    esc = 'mode main'
+    enter = 'mode main'
+
+    h = 'move left'
+    j = 'move down'
+    k = 'move up'
+    l = 'move right'
+
+    1 = ['move-node-to-workspace 1', 'workspace 1', 'mode main']
+    2 = ['move-node-to-workspace 2', 'workspace 2', 'mode main']
+    3 = ['move-node-to-workspace 3', 'workspace 3', 'mode main']
+    q = ['move-node-to-workspace 4', 'workspace 4', 'mode main']
+    w = ['move-node-to-workspace 5', 'workspace 5', 'mode main']
+    e = ['move-node-to-workspace 6', 'workspace 6', 'mode main']
+    r = ['move-node-to-workspace 7', 'workspace 7', 'mode main']
 
 [mode.monitor.binding]
     esc = ['reload-config', 'mode main']
@@ -98,21 +151,9 @@ automatically-unhide-macos-hidden-apps = false
     alt-k = ['join-with up', 'mode main']
     alt-l = ['join-with right', 'mode main']
 
-[[on-window-detected]]
-    if.app-id = 'com.jetbrains.intellij'
-    if.window-title-regex-substring = '(Diff Between).*$'
-    run = 'layout floating'
-
-[[on-window-detected]]
-    if.app-id = 'com.kakao.KakaoTalkMac'
-    if.window-title-regex-substring = '^(?!.*카카오톡).*$'
-    run = 'layout floating'
-
-[[on-window-detected]]
-    if.app-id = 'com.skcommunications.NateOn'
-    if.window-title-regex-substring = '.'
-    run = 'layout floating'
-
-[[on-window-detected]]
-    if.app-id = 'com.apple.finder'
-    run = 'layout floating'
+    h = ['swap left', 'mode main']
+    j = ['swap down', 'mode main']
+    k = ['swap up', 'mode main']
+    l = ['swap right', 'mode main']
+    b = ['balance-sizes', 'mode main']
+    m = ['fullscreen', 'mode main']

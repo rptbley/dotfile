@@ -2,7 +2,7 @@
 # 기본값은 생략. 전체 옵션 목록: https://sw.kovidgoyal.net/kitty/conf/
 
 # ── 폰트 ────────────────────────────────────────────
-font_family        Jetbrains Mono
+font_family        BlexMono Nerd Font Mono
 font_size          12.0
 symbol_map         U+E000-U+F8FF,U+E5FA-U+E6AC Symbols Nerd Font Mono
 modify_font        cell_width 100%
@@ -16,13 +16,23 @@ scrollback_pager   nvim -c 'set ft=ansi' -
 enabled_layouts          splits,stack
 window_margin_width      0
 hide_window_decorations  titlebar-only
-background_blur          15
+# background_opacity       0.65
+# background_blur          15
 
 # ── 탭 바 ───────────────────────────────────────────
 tab_bar_edge         top
 tab_bar_style        powerline
-tab_powerline_style  angled
-tab_bar_min_tabs     2
+tab_powerline_style  round
+tab_bar_min_tabs     1
+
+# ── 윈도우 타이틀 바 ───────────────────────────────────────────
+window_title_bar top
+window_title_bar_min_windows 2
+window_title_template "{title}"
+# window_title_bar_active_foreground   #ffffff
+# window_title_bar_active_background   #3b4252
+# window_title_bar_inactive_foreground #888888
+# window_title_bar_inactive_background #2e3440
 
 # ── 기타 ────────────────────────────────────────────
 editor             /opt/homebrew/bin/nvim
@@ -41,31 +51,21 @@ map kitty_mod+- launch --location=hsplit
 
 map kitty_mod+e no_op
 map kitty_mod+e layout_action equalize
+map kitty_mod+z toggle_layout stack
+
+# broadcast input in current tap
+map f1 launch --allow-remote-control kitten broadcast --match-tab state:focused
+
+# 윈도우 타이틀 재설정
+map alt+shift+t set_window_title
 
 # kitty-scrollback.nvim
 action_alias kitty_scrollback_nvim kitten /Users/bang-uhyeon/.local/share/nvim/lazy/kitty-scrollback.nvim/python/kitty_scrollback_nvim.py
 map kitty_mod+h kitty_scrollback_nvim
 map kitty_mod+g kitty_scrollback_nvim --config ksb_builtin_last_cmd_output
 
-# vim-kitty-navigator
-## 1. 기본 상태: Kitty 터미널 자체의 분할 창 간 이동
-map ctrl+h neighboring_window left
-map ctrl+j neighboring_window down
-map ctrl+k neighboring_window up
-map ctrl+l neighboring_window right
-## 2. 로컬 Vim이 켜졌을 때, Vim 안으로 키를 그대로 넘겨줌(vim-kitty-navigator 작동)
-map --when-focus-on var:IS_VIM=true ctrl+h
-map --when-focus-on var:IS_VIM=true ctrl+j
-map --when-focus-on var:IS_VIM=true ctrl+k
-map --when-focus-on var:IS_VIM=true ctrl+l
-## 4. tmux가 켜졌을 때: Kitty 단축키를 무시하고 tmux로 키를 넘김
-map --when-focus-on title:^tmux: ctrl+h
-map --when-focus-on title:^tmux: ctrl+j
-map --when-focus-on title:^tmux: ctrl+k
-map --when-focus-on title:^tmux: ctrl+l
-
 # ── 테마 ────────────────────────────────────────────
 # BEGIN_KITTY_THEME
-# Catppuccin-Frappe
+# Jet Brains Darcula
 include current-theme.conf
 # END_KITTY_THEME

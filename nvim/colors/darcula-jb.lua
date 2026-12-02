@@ -419,9 +419,10 @@ end
 -- Classic 터미널 팔레트(CONSOLE_*_OUTPUT):
 --   #000000 #F0524F #5C962C #A68A0D #3993D4 #A771BF #00A3A3 #808080
 --   #595959 #FF4050 #4FC414 #E5BF00 #1FB0FF #ED7EED #00E5E5 #FFFFFF
+-- 8번만 예외: 원래 #4E5157 대신 IntelliJ 가 최소 대비 4.5 보정으로 실제 그리는 #989A9E
 local term = {
   "#000000", "#F27481", "#6BCC62", "#E0CE70", "#5594FA", "#C092FA", "#47CCBD", "#CED0D6",
-  "#4E5157", "#FF6B7A", "#67FF59", "#FFEC1A", "#3399FF", "#D970FF", "#40FFE9", "#FFFFFF",
+  "#989A9E", "#FF6B7A", "#67FF59", "#FFEC1A", "#3399FF", "#D970FF", "#40FFE9", "#FFFFFF",
 }
 for i, color in ipairs(term) do
   vim.g["terminal_color_" .. (i - 1)] = color

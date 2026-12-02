@@ -1,0 +1,11 @@
+{
+  "name": "gradle-jdk-auto",
+  "displayName": "Gradle JDK Auto",
+  "description": "Gradle wrapper 버전에 맞는 JDK를 프로젝트의 java.import.gradle.java.home 에 자동으로 설정합니다.",
+  "publisher": "local",
+  "version": "0.0.1",
+  "engines": { "vscode": "^1.80.0" },
+  "main": "./extension.js",
+  "scripts": { "test": "node --test test/*.js" },
+  "activationEvents": ["workspaceContains:gradle/wrapper/gradle-wrapper.properties"]
+}

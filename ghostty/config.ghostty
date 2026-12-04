@@ -8,6 +8,9 @@ theme = Darcula-JB
 # ── 폰트 ───────────────────────
 font-family = Comic Code
 font-size = 12
+# macOS 앱들처럼 획을 두껍게 (기본 false라 VSCode보다 얇아 보임)
+# 너무 두꺼우면 font-thicken-strength 를 0~255 사이로 낮추기 (기본 255)
+font-thicken = true
 
 # ── 윈도우 ───────────────────────
-macos-titlebar-style = hidden
+macos-titlebar-style = tabs

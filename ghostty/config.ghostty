@@ -1,0 +1,13 @@
+# Ghostty 설정
+# 기본값은 생략. 전체 옵션: ghostty +show-config --default --docs
+
+# ── 테마 ────────────────────────────────────────────
+# themes/Darcula-JB (IntelliJ Darcula, kitty·Neovim·tmux 와 같은 팔레트)
+theme = Darcula-JB
+
+# ── 폰트 ───────────────────────
+font-family = Comic Code
+font-size = 12
+
+# ── 윈도우 ───────────────────────
+macos-titlebar-style = hidden

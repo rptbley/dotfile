@@ -1,6 +1,6 @@
 gui:
   language: en
-  screenMode: half
+  screenMode: normal
 git:
   log:
     showWholeGraph: true

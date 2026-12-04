@@ -1,0 +1,7 @@
+gui:
+  language: en
+  screenMode: half
+git:
+  log:
+    showWholeGraph: true
+notARepository: skip

@@ -1,0 +1,6 @@
+[tools]
+java = "corretto-21.0.6.7.1"
+node = "24.22.1"
+
+[settings]
+idiomatic_version_file_enable_tools = ["node", "java"]

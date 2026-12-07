@@ -1,18 +1,19 @@
 -- jdtls는 LazyVim lang.java extra(nvim-jdtls)로 구동한다. 여기서는 extra 기본값에 덧붙이기만 한다.
 -- Lombok은 extra가 Mason의 lombok.jar를 자동으로 붙인다.
 
-local sdk = vim.fn.expand("~/.sdkman/candidates/java")
+-- mise가 설치한 JDK. corretto-21 같은 메이저 버전 링크는 mise가 최신 패치 버전으로 유지한다.
+local jdk = vim.fn.expand("~/.local/share/mise/installs/java")
 
--- jdtls(v1.63+)는 Java 25 이상에서만 뜬다. 셸 JAVA_HOME(sdkman 21)과 별개로 jdtls만 25+ JDK로 실행.
+-- jdtls(v1.63+)는 Java 25 이상에서만 뜬다. 셸 JAVA_HOME(mise 21)과 별개로 jdtls만 25+ JDK로 실행.
 -- 프로젝트 빌드/컴파일 JDK는 아래 runtimes로 따로 지정한다.
 -- 경로가 바뀌어도(brew upgrade/autoremove, 확장 업데이트) 동작하도록 후보를 순서대로 찾는다.
---   1) sdkman의 25+ JDK  2) Homebrew openjdk  3) VSCode Java 확장 내장 JRE(25+)
+--   1) mise의 25+ JDK  2) Homebrew openjdk  3) VSCode Java 확장 내장 JRE(25+)
 local function find_jdtls_java_home()
   local candidates = {}
-  local sdk_homes = vim.fn.glob(sdk .. "/*", false, true)
-  table.sort(sdk_homes, function(a, b) return a > b end)
-  for _, home in ipairs(sdk_homes) do
-    local major = tonumber(vim.fs.basename(home):match("^(%d+)%."))
+  local jdk_homes = vim.fn.glob(jdk .. "/*", false, true)
+  table.sort(jdk_homes, function(a, b) return a > b end)
+  for _, home in ipairs(jdk_homes) do
+    local major = tonumber(vim.fs.basename(home):match("^%a+%-(%d+)%.")) -- 예: corretto-25.0.5.1.2
     if major and major >= 25 then
       table.insert(candidates, home)
     end
@@ -44,13 +45,13 @@ local function gradle_java_home(root)
   end
   local v = tonumber(major) * 100 + tonumber(minor)
   if v < 500 then
-    return sdk .. "/8.0.362-amzn"
+    return jdk .. "/corretto-8"
   elseif v < 703 then
-    return sdk .. "/11.0.18-ms"
+    return jdk .. "/microsoft-11"
   elseif v < 805 then
-    return sdk .. "/17.0.12-amzn"
+    return jdk .. "/corretto-17"
   end
-  return sdk .. "/21.0.6-amzn"
+  return jdk .. "/corretto-21"
 end
 
 return {
@@ -61,7 +62,7 @@ return {
         table.insert(opts.cmd, "--java-executable=" .. jdtls_java_home .. "/bin/java")
       else
         vim.notify(
-          "jdtls: Java 25+ JDK를 찾지 못했습니다. `brew install openjdk` 또는 sdkman으로 25+ 설치가 필요합니다.",
+          "jdtls: Java 25+ JDK를 찾지 못했습니다. `brew install openjdk` 또는 `mise install java@corretto-25`가 필요합니다.",
           vim.log.levels.ERROR
         )
       end
@@ -75,14 +76,14 @@ return {
             runtimes = vim.tbl_filter(function(r)
               return vim.fn.isdirectory(r.path) == 1
             end, {
-              { name = "JavaSE-1.8", path = sdk .. "/8.0.362-amzn" },
-              { name = "JavaSE-11", path = sdk .. "/11.0.18-ms" },
-              { name = "JavaSE-17", path = sdk .. "/17.0.12-amzn" },
-              { name = "JavaSE-21", path = sdk .. "/21.0.6-amzn", default = true },
+              { name = "JavaSE-1.8", path = jdk .. "/corretto-8" },
+              { name = "JavaSE-11", path = jdk .. "/microsoft-11" },
+              { name = "JavaSE-17", path = jdk .. "/corretto-17" },
+              { name = "JavaSE-21", path = jdk .. "/corretto-21", default = true },
             }),
           },
           import = {
-            gradle = { java = { home = sdk .. "/21.0.6-amzn" } },
+            gradle = { java = { home = jdk .. "/corretto-21" } },
           },
           -- jdtls는 기본값이 꺼짐(VSCode 확장은 켜서 보냄). 안 켜면 <C-k>/gK가 "No signature help available"
           signatureHelp = { enabled = true },

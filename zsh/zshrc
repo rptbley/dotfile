@@ -62,7 +62,6 @@ fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
 
 zmodload -i zsh/complist
 autoload -Uz compinit && compinit -d "$ZSH_CACHE_DIR/zcompdump"
-autoload -Uz bashcompinit && bashcompinit   # for bash-style completions (nvm)
 
 unsetopt menu_complete        # don't autoselect the first entry
 setopt auto_menu              # show menu on second Tab
@@ -131,6 +130,17 @@ alias lt='eza -a -l -T --icons=always --color=always -L=1'
 alias lts='eza -a -l -T --icons=always --color=always'
 
 # ============================================================
+#  Prompt: user@host dir [git-branch] %
+# ============================================================
+autoload -Uz vcs_info add-zsh-hook
+zstyle ':vcs_info:*' enable git
+zstyle ':vcs_info:git:*' formats ' [%b]'
+zstyle ':vcs_info:git:*' actionformats ' [%b|%a]'
+add-zsh-hook precmd vcs_info
+setopt prompt_subst
+PROMPT='%n@%m %1~${vcs_info_msg_0_} %# '
+
+# ============================================================
 #  tmux: pane title = current directory
 # ============================================================
 if [[ -n $TMUX ]]; then
@@ -150,12 +160,8 @@ fi
 # ============================================================
 #  Tools
 # ============================================================
-export NVM_DIR="$HOME/.nvm"
-[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"
-[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
-
-export SDKMAN_DIR="$HOME/.sdkman"
-[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+# mise: Node + Java (replaces nvm, SDKMAN). Global versions in ~/.config/mise/config.toml
+eval "$(mise activate zsh)"
 
 eval "$(zoxide init zsh)"
 

@@ -1,34 +1,11 @@
 -- jdtls는 LazyVim lang.java extra(nvim-jdtls)로 구동한다. 여기서는 extra 기본값에 덧붙이기만 한다.
 -- Lombok은 extra가 Mason의 lombok.jar를 자동으로 붙인다.
 
--- mise가 설치한 JDK. corretto-21 같은 메이저 버전 링크는 mise가 최신 패치 버전으로 유지한다.
-local jdk = vim.fn.expand("~/.local/share/mise/installs/java")
+local jdk = require("jdk").dir
 
 -- jdtls(v1.63+)는 Java 25 이상에서만 뜬다. 셸 JAVA_HOME(mise 21)과 별개로 jdtls만 25+ JDK로 실행.
 -- 프로젝트 빌드/컴파일 JDK는 아래 runtimes로 따로 지정한다.
--- 경로가 바뀌어도(brew upgrade/autoremove, 확장 업데이트) 동작하도록 후보를 순서대로 찾는다.
---   1) mise의 25+ JDK  2) Homebrew openjdk  3) VSCode Java 확장 내장 JRE(25+)
-local function find_jdtls_java_home()
-  local candidates = {}
-  local jdk_homes = vim.fn.glob(jdk .. "/*", false, true)
-  table.sort(jdk_homes, function(a, b) return a > b end)
-  for _, home in ipairs(jdk_homes) do
-    local major = tonumber(vim.fs.basename(home):match("^%a+%-(%d+)%.")) -- 예: corretto-25.0.5.1.2
-    if major and major >= 25 then
-      table.insert(candidates, home)
-    end
-  end
-  table.insert(candidates, "/opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home")
-  local vscode_jres = vim.fn.glob(vim.fn.expand("~/.vscode/extensions/redhat.java-*/jre/*"), false, true)
-  table.sort(vscode_jres, function(a, b) return a > b end)
-  vim.list_extend(candidates, vscode_jres)
-  for _, home in ipairs(candidates) do
-    if vim.fn.executable(home .. "/bin/java") == 1 then
-      return home
-    end
-  end
-end
-local jdtls_java_home = find_jdtls_java_home()
+local jdtls_java_home = require("jdk").java25_home()
 
 -- 프로젝트의 Gradle wrapper 버전을 실행할 수 있는 JDK를 고른다. (Gradle 호환표 기준)
 -- 4.x → 8, 5.0~7.2 → 11, 7.3~8.4 → 17, 8.5+ → 21. wrapper가 없으면 nil(기본값 사용).

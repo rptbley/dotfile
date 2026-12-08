@@ -129,6 +129,9 @@ alias la='eza -a -l --icons=always --color=always'
 alias lt='eza -a -l -T --icons=always --color=always -L=1'
 alias lts='eza -a -l -T --icons=always --color=always'
 
+alias tb='terminal-browser'
+alias google='terminal-browser google.com'
+
 # ============================================================
 #  Prompt: user@host dir [git-branch] %
 # ============================================================

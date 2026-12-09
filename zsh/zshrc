@@ -121,10 +121,10 @@ kill_port() {
 alias killport=kill_port
 
 alias tsn='tmux new -s'
-alias tsa='tmux attach-session -t'
+alias tsa='tmux attach-session'
 alias tl='tmux ls'
 
-alias ls='eza -l --icons=always --color=always'
+alias ll='eza -l --icons=always --color=always'
 alias la='eza -a -l --icons=always --color=always'
 alias lt='eza -a -l -T --icons=always --color=always -L=1'
 alias lts='eza -a -l -T --icons=always --color=always'

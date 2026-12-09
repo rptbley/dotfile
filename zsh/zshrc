@@ -97,6 +97,7 @@ bindkey '^[OH'    beginning-of-line
 bindkey '^[[F'    end-of-line          # End
 bindkey '^[OF'    end-of-line
 bindkey '^[[3~'   delete-char          # Delete
+bindkey '^[[13;2u' accept-line   # Shift+Enter (kitty CSI u, outside tmux)
 bindkey '^[[3;5~' kill-word            # Ctrl-Delete
 bindkey '^[[1;5C' forward-word         # Ctrl-Right
 bindkey '^[[1;5D' backward-word        # Ctrl-Left

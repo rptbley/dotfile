@@ -34,6 +34,10 @@ end
 return {
   {
     "mfussenegger/nvim-jdtls",
+    -- extra는 opts를 계산할 때 exepath("jdtls")·$MASON을 쓰는데, Mason은 보통 lspconfig와 함께 늦게 로드된다.
+    -- `git dv`(nvim -c DiffviewOpen)처럼 시작하자마자 Java 버퍼가 열리면 Mason 전에 jdtls가 로드되어
+    -- cmd가 "" 가 되고 "EACCES: permission denied (cmd): ''" 로 실패한다. Mason을 먼저 로드한다.
+    dependencies = { "mason-org/mason.nvim" },
     opts = function(_, opts)
       if jdtls_java_home then
         table.insert(opts.cmd, "--java-executable=" .. jdtls_java_home .. "/bin/java")

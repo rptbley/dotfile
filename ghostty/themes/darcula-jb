@@ -1,0 +1,25 @@
+# Darcula JB: kitty/current-theme.conf 와 같은 팔레트
+foreground = #BBBBBB
+background = #2B2B2B
+selection-foreground = cell-foreground
+selection-background = #214283
+cursor-color = #BBBBBB
+cursor-text = #2B2B2B
+split-divider-color = #515151
+
+palette = 0=#000000
+palette = 1=#F27481
+palette = 2=#6BCC62
+palette = 3=#E0CE70
+palette = 4=#5594FA
+palette = 5=#C092FA
+palette = 6=#47CCBD
+palette = 7=#CED0D6
+palette = 8=#989A9E
+palette = 9=#FF6B7A
+palette = 10=#67FF59
+palette = 11=#FFEC1A
+palette = 12=#3399FF
+palette = 13=#D970FF
+palette = 14=#40FFE9
+palette = 15=#FFFFFF

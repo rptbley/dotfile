@@ -1,0 +1,16 @@
+# 폰트 (kitty.conf 와 동일)
+font-family = Comic Code
+font-size = 12
+
+# 한글(자모, 호환 자모, 확장 자모, 음절)만 D2Coding
+font-codepoint-map = U+1100-U+11FF,U+3130-U+318F,U+A960-U+A97F,U+AC00-U+D7AF,U+D7B0-U+D7FF=D2Coding
+
+# 테마: themes/darcula-jb (kitty/current-theme.conf 와 같은 팔레트)
+theme = darcula-jb
+
+# 탭바: 타이틀바에 합쳐 한 줄로 표시, 제목 폰트는 본문과 동일
+macos-titlebar-style = tabs
+window-title-font-family = Comic Code
+
+# 폰트 스무딩: 획을 약간 두껍게 그림 (macOS 전용)
+font-thicken = true

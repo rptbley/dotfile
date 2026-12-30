@@ -398,8 +398,6 @@ local groups = {
   NoiceCmdlineIcon = { fg = c.keyword },
   TroubleNormal = { fg = c.fg, bg = c.bg },
   TroubleNormalNC = { fg = c.fg, bg = c.bg },
-  BufferLineFill = { bg = c.panel },
-  BufferLineIndicatorSelected = { fg = c.tab_underline },
   MiniIconsAzure = { fg = c.number },
   MiniIconsBlue = { fg = c.number },
   MiniIconsCyan = { fg = c.class_ref },

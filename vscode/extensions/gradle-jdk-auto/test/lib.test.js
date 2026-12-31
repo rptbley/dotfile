@@ -1,7 +1,11 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
+const os = require('node:os');
+const path = require('node:path');
 const lib = require('../lib');
+
+const SDKMAN_JAVA = path.join(os.homedir(), '.sdkman/candidates/java');
 
 test('parseGradleVersion', () => {
   const p = (u) => lib.parseGradleVersion(`distributionUrl=${u}\n`);
@@ -45,9 +49,9 @@ test('parseJavaMajor / isCompatible', () => {
 });
 
 test('readJdkMajor real files', () => {
-  assert.strictEqual(lib.readJdkMajor('/Users/bang-uhyeon/.sdkman/candidates/java/11.0.18-ms'), 11);
+  assert.strictEqual(lib.readJdkMajor(path.join(SDKMAN_JAVA, '11.0.18-ms')), 11);
   // 8.0.362-amzn 에는 release 파일이 없어 bin/java -version 으로 확인
-  assert.strictEqual(lib.readJdkMajor('/Users/bang-uhyeon/.sdkman/candidates/java/8.0.362-amzn'), 8);
-  assert.strictEqual(lib.readJdkMajor('/Users/bang-uhyeon/.sdkman/candidates/java/17.0.12-amzn'), 17);
+  assert.strictEqual(lib.readJdkMajor(path.join(SDKMAN_JAVA, '8.0.362-amzn')), 8);
+  assert.strictEqual(lib.readJdkMajor(path.join(SDKMAN_JAVA, '17.0.12-amzn')), 17);
   assert.strictEqual(lib.readJdkMajor('/nonexistent'), null);
 });

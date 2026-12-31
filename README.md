@@ -3,81 +3,93 @@ My MacOS Terminal Settings
 
 What I use
 ----------
-- **[kitty](https://sw.kovidgoyal.net/kitty/)** for terminal emulator.
-- **[neovim](https://neovim.io/)** for editing text, config etc.
-- **[deno](https://deno.com/)** for run markdown preview.
+### Terminal
+- **Rex** for local work. Font: Comic Code D2, theme: Darcula JB.
+- **[Ghostty](https://ghostty.org/)** + **[tmux](https://github.com/tmux/tmux)** for watching server logs.
+- **[iTerm2](https://iterm2.com/)** as a spare terminal (its settings are not tracked here).
+
+### Shell and CLI
 - **zsh** (plain, no framework) with [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions) and [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting).
 - **[mise](https://mise.jdx.dev/)** for Java / Node versions (replaces SDKMAN, nvm).
 - **[lazygit](https://github.com/jesseduffield/lazygit)** for git TUI.
-- **[zoxide](https://github.com/ajeetdsouza/zoxide)** for smarter `cd`.
-- **[yabai](https://github.com/koekeishiya/yabai)** for window manager.
-- **[skhd](https://github.com/koekeishiya/skhd)** for yabai keymapping.
-- **[karabiner](https://karabiner-elements.pqrs.org/)** for keyboard custom keymapping.
+- **[zoxide](https://github.com/ajeetdsouza/zoxide)** for smarter `cd`, **[eza](https://github.com/eza-community/eza)** for `ls`.
 
-How to apply this config
--------------------------------
-### Install homebrew using macos terminal.
+### Editor
+- **[neovim](https://neovim.io/)** ([LazyVim](https://www.lazyvim.org/)) for editing text, config etc.
+- **[VS Code](https://code.visualstudio.com/)** with neovim as its editing engine.
 
-```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-```
+### Window and keyboard
+- **[AeroSpace](https://github.com/nikitabobko/AeroSpace)** for tiling window manager (does not start at login).
+- **[Rectangle](https://rectangleapp.com/)** for simple window snapping.
+- **[Karabiner-Elements](https://karabiner-elements.pqrs.org/)** for keyboard custom keymapping.
 
-### Using homebrew, install others in order.
-1. Install font first.
-```bash
-brew install --cask font-0xproto-nerd-font
-```
-
-2. Install kitty.
-```bash
-brew install --cask kitty
-```
-
-3. Clone this project in .config folder.
-```bash
-git clone git@github.com:rptbley/dotfile.git ~/.config/
-```
-or
-```bash
-cd ~/.config
-git clone git@github.com:rptbley/dotfile.git .
-```
-
-4. Press **cmd + ctrl + ,** for reload kitty preferences.
-5. Install neovim and deno for peek plugin.
-```bash
-brew install neovim deno
-```
-
-6. Install karabiner
-```bash
-brew install --cask karabiner-elements
-```
+What is in this repository
+--------------------------
+| Path | Description |
+| --- | --- |
+| `aerospace/` | AeroSpace config |
+| `claude/` | Claude Code settings, `CLAUDE.md` and agents (copies, not linked to `~/.claude`) |
+| `ghostty/` | Ghostty config and theme |
+| `git/` | git ignore patterns (used only when `core.excludesfile` is not set) |
+| `karabiner/` | Karabiner-Elements config (automatic backups are ignored) |
+| `kitty/` | kitty config, kept for reference (kitty is not installed now) |
+| `lazygit/` | lazygit config |
+| `mise/` | global Java / Node versions |
+| `nvim/` | neovim config |
+| `rex/` | Rex key bindings and theme |
+| `tmux/` | tmux config and colors (plugins are ignored) |
+| `vscode/` | my own VS Code extension, `gradle-jdk-auto` |
+| `zsh/` | `zshrc` and git aliases |
 
 Installation
 ------------
-### Install homebrew using macos terminal.
-
+### 1. Install homebrew using macos terminal
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-### Install packages by homebrew
+### 2. Clone this project in .config folder
 ```bash
-brew install deno eza fd fzf lazygit mise neovim tmux tree-sitter zoxide zsh-autosuggestions zsh-syntax-highlighting fonttools
-brew install --cask karabiner-elements kitty raycast
-brew install koekeishiya/formulae/yabai
-brew install koekeishiya/formulae/skhd
+git clone git@github.com:rptbley/dotfile.git ~/.config
 ```
+`git clone` needs an empty or missing `~/.config`, so move an existing one away first.
 
-### Link zsh config and install runtimes
+### 3. Install packages by homebrew
+```bash
+brew install eza fd fzf lazygit mise neovim ripgrep tmux zoxide zsh-autosuggestions zsh-syntax-highlighting
+brew install --cask ghostty karabiner-elements rectangle
+brew install --cask nikitabobko/tap/aerospace
+```
+Rex, iTerm2 and VS Code were installed without homebrew.
+
+### 4. Link zsh and tmux config, install runtimes
 ```bash
 ln -sf ~/.config/zsh/zshrc ~/.zshrc
+ln -sf ~/.config/tmux/tmux.conf ~/.tmux.conf
 mise install   # installs versions from ~/.config/mise/config.toml
 ```
 
-### Comic Code font for kitty
-Comic Code ships without the monospace flags, so kitty does not list it.
+### 5. Install tmux plugins
+```bash
+git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
+~/.config/tmux/plugins/tpm/bin/install_plugins
+```
+
+### 6. Install the VS Code extension
+```bash
+code --install-extension ~/.config/vscode/extensions/gradle-jdk-auto/gradle-jdk-auto-0.0.1.vsix
+```
+
+Fonts
+-----
+Font files are not in this repository. Install them in `~/Library/Fonts`.
+
+- **Comic Code** (commercial): Ghostty.
+- **[D2Coding](https://github.com/naver/d2codingfont)**: Hangul in Ghostty.
+- **Comic Code D2**: Comic Code merged with D2Coding Hangul, for Rex.
+
+### Patch Comic Code
+Comic Code ships without the monospace flags, so some terminals (e.g. kitty) do not list it.
 Patch the installed fonts with fonttools (`brew install fonttools`), then re-add them to `~/Library/Fonts`:
 ```bash
 PY="$(brew --prefix fonttools)/libexec/bin/python"

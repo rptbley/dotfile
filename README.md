@@ -36,7 +36,7 @@ What is in this repository
 | `lazygit/` | lazygit config |
 | `mise/` | global Java / Node versions |
 | `nvim/` | neovim config |
-| `rex/` | Rex key bindings and theme |
+| `rex/` | Rex theme |
 | `tmux/` | tmux config and colors (plugins are ignored) |
 | `vscode/` | my own VS Code extension, `gradle-jdk-auto` |
 | `zsh/` | `zshrc` and git aliases |
